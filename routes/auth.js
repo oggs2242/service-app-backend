@@ -4,6 +4,7 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { check, validationResult } = require("express-validator");
 const User = require("../models/User");
+const auth = require("../middleware/auth");
 
 // @route POST /api/auth/register
 // @desc Register a new user (operator/admin)
@@ -116,7 +117,7 @@ router.post(
 
 // @route GET /api/auth
 // @desc Get authenticated user data (to verify token)
-router.get("/", require("../middleware/auth"), async (req, res) => {
+router.get("/", auth, async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select("-password");
     res.json(user);
